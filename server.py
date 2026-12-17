@@ -330,20 +330,25 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     args = sys.argv[1:]
-    port = int(args[args.index("--port") + 1]) if "--port" in args else 8000
-    server = None
-    for candidate in range(port, port + 10):
-        try:
-            server = ThreadingHTTPServer(("127.0.0.1", candidate), Handler)
-            port = candidate
-            break
-        except OSError:
-            continue
-    if server is None:
-        sys.exit(f"Ports {port}-{port + 9} are all busy. Try: python server.py --port 9000")
-    url = f"http://127.0.0.1:{port}"
-    print(f"Music Playlist is running at {url}  (press Ctrl+C to stop)")
-    if "--no-browser" not in args:
+    hosted = "PORT" in os.environ  # Render (and similar hosts) tell us the port to use
+    if hosted:
+        server = ThreadingHTTPServer(("0.0.0.0", int(os.environ["PORT"])), Handler)
+        print(f"Music Playlist is running on port {os.environ['PORT']}", flush=True)
+    else:
+        port = int(args[args.index("--port") + 1]) if "--port" in args else 8000
+        server = None
+        for candidate in range(port, port + 10):
+            try:
+                server = ThreadingHTTPServer(("127.0.0.1", candidate), Handler)
+                port = candidate
+                break
+            except OSError:
+                continue
+        if server is None:
+            sys.exit(f"Ports {port}-{port + 9} are all busy. Try: python server.py --port 9000")
+        url = f"http://127.0.0.1:{port}"
+        print(f"Music Playlist is running at {url}  (press Ctrl+C to stop)")
+    if not hosted and "--no-browser" not in args:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()

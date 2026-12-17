@@ -74,6 +74,19 @@ python server.py
 
 This opens http://127.0.0.1:8000 in your browser. Press Ctrl+C in the terminal to stop it.
 
+**Put it online (Render, free):**
+
+GitHub Pages, Netlify and Vercel can't run this project, because they only serve files and cannot run `server.py`.
+Use Render instead:
+
+1. Sign in at https://render.com with GitHub.
+2. Click **New → Blueprint** and pick this repository. Render reads `render.yaml`.
+3. Click **Apply**. After a minute or two, you get a link like `https://music-playlist-xxxx.onrender.com`.
+
+On the free plan, the site sleeps after 15 minutes without visitors, so the first visit after that takes about 30 to 60 seconds.
+Data is reset to the sample songs whenever Render restarts or redeploys the site.
+Everyone who opens the link shares the same library.
+
 **Terminal version:**
 
 ```
